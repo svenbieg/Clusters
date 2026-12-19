@@ -62,7 +62,7 @@ class map_item
 {
 public:
 	// Con-/Destructors
-	map_item() {}
+	map_item()=default;
 	map_item(map_item const& item): m_key(item.m_key), m_value(item.m_value) {}
 	map_item(map_item&& item)noexcept: m_key(std::move(item.m_key)), m_value(std::move(item.m_value)) {}
 	map_item(_key_t const& key, _value_t const& value): m_key(key), m_value(value) {}
