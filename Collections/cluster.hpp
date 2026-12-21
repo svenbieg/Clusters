@@ -631,6 +631,13 @@ protected:
 		m_root=root;
 		return m_root;
 		}
+	void move_from(_cluster_t&& cluster)
+		{
+		if(m_root)
+			delete m_root;
+		m_root=cluster.m_root;
+		cluster.m_root=nullptr;
+		}
 	_group_t* m_root;
 };
 

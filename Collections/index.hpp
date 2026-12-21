@@ -551,9 +551,14 @@ public:
 		}
 
 	// Modification
-	inline index& operator=(index const& index)
+	inline index& operator=(index const& from)
 		{
-		_base_t::copy_from(index);
+		_base_t::copy_from(from);
+		return *this;
+		}
+	inline index& operator=(index&& from)noexcept
+		{
+		_base_t::move_from(std::forward<index>(from));
 		return *this;
 		}
 	template <class _item_param_t> bool add(_item_param_t const& item)

@@ -461,9 +461,14 @@ public:
 		}
 
 	// Modification
-	inline list& operator=(list const& list)
+	inline list& operator=(list const& from)
 		{
-		_base_t::copy_from(list);
+		_base_t::copy_from(from);
+		return *this;
+		}
+	inline list& operator=(list&& from)noexcept
+		{
+		_base_t::move_from(std::forward<list>(from));
 		return *this;
 		}
 	bool add(_item_t const& item)

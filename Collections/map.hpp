@@ -188,10 +188,21 @@ public:
 		}
 
 	// Modification
-	inline map& operator=(map const& map)
+	inline map& operator=(map const& from)
 		{
-		_base_t::copy_from(map);
+		_base_t::copy_from(from);
 		return *this;
+		}
+	inline map& operator=(map&& from)noexcept
+		{
+		_base_t::move_from(std::forward<map>(from));
+		return *this;
+		}
+	bool add(_item_t item)
+		{
+		bool created=false;
+		get_internal(std::forward<_item_t>(item), &created);
+		return created;
 		}
 	template <class _key_param_t, class _value_param_t> bool add(_key_param_t const& key, _value_param_t const& value)
 		{
