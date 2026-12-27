@@ -285,6 +285,9 @@ public:
 	inline _value_t& get_value() { return _base_t::get_current().get_value(); }
 	inline _value_t const& get_value()const { return _base_t::get_current().get_value(); }
 
+	// Modification
+	inline void set_value(_value_t const& value) { _base_t::get_current().set_value(value); }
+
 	// Navigation
 	template <class _key_param_t> inline bool find(_key_param_t const& key, find_func func=find_func::equal)
 		{
