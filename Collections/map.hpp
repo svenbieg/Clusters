@@ -84,6 +84,7 @@ public:
 	inline bool operator<=(map_item const& item)const noexcept { return m_key<=item.m_key; }
 
 	// Access
+	inline auto operator->()const { return m_value.operator->(); }
 	inline _key_t const& get_key()const noexcept { return m_key; }
 	inline _value_t& get_value()noexcept { return m_value; }
 	inline _value_t const& get_value()const noexcept { return m_value; }

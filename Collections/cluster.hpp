@@ -689,7 +689,23 @@ public:
 
 	// Access
 	inline _item_ref operator*()const { return get_current(); }
-	inline _item_ptr operator->()const { return &get_current(); }
+	inline auto operator->()const
+		{
+		if(!m_current)
+			throw std::out_of_range(nullptr);
+		constexpr bool item_is_ptr=requires(_item_t item)
+			{
+			item.operator->();
+			};
+		if constexpr(item_is_ptr)
+			{
+			return (*m_current).operator->();
+			}
+		else
+			{
+			return m_current;
+			}
+		}
 	_item_ref get_current()const
 		{
 		if(!m_current)
