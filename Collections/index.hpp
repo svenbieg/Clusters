@@ -378,10 +378,12 @@ public:
 		update_bounds();
 		return true;
 		}
-	void remove_at(_size_t position, _item_t* item_ptr)override
+	bool remove_at(_size_t position, _item_t* item_ptr)override
 		{
-		_base_t::remove_at(position, item_ptr);
-		update_bounds();
+		bool removed=_base_t::remove_at(position, item_ptr);
+		if(removed)
+			update_bounds();
+		return removed;
 		}
 	void remove_groups(uint16_t position, uint16_t count, _size_t item_count)noexcept override
 		{

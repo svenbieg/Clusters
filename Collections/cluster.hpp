@@ -60,7 +60,7 @@ public:
 	virtual bool try_get_at(_size_t position, _item_t* item_ptr)const noexcept=0;
 
 	// Modification
-	virtual void remove_at(_size_t position, _item_t* item_ptr)=0;
+	virtual bool remove_at(_size_t position, _item_t* item_ptr)=0;
 };
 
 
@@ -174,10 +174,10 @@ public:
 		m_item_count+=copy;
 		return copy;
 		}
-	void remove_at(_size_t position, _item_t* item_ptr)override
+	bool remove_at(_size_t position, _item_t* item_ptr)override
 		{
 		if(position>=m_item_count)
-			throw std::out_of_range(nullptr);
+			return false;
 		_item_t* items=get_items();
 		if(item_ptr)
 			{
@@ -191,6 +191,7 @@ public:
 		for(uint16_t u=(uint16_t)position; u+1<m_item_count; u++)
 			new (&items[u]) _item_t(std::move(items[u+1]));
 		m_item_count--;
+		return true;
 		}
 	void remove_items(uint16_t position, uint16_t count)noexcept
 		{
@@ -363,14 +364,15 @@ public:
 				move_children((uint16_t)(u-1), u, 1);
 			}
 		}
-	virtual void remove_at(_size_t position, _item_t* item_ptr)override
+	virtual bool remove_at(_size_t position, _item_t* item_ptr)override
 		{
 		if(position>=m_item_count)
-			throw std::out_of_range(nullptr);
+			return false;
 		uint16_t group=get_group(&position);
 		m_children[group]->remove_at(position, item_ptr);
 		m_item_count--;
 		combine_children(group);
+		return true;
 		}
 	virtual void remove_groups(uint16_t position, uint16_t count, _size_t item_count)noexcept
 		{
@@ -581,12 +583,14 @@ public:
 			m_root=new _item_group_t(*item_group);
 			}
 		}
-	void remove_at(_size_t position, _item_t* item_ptr=nullptr)
+	bool remove_at(_size_t position, _item_t* item_ptr=nullptr)
 		{
 		if(!m_root)
-			throw std::out_of_range(nullptr);
-		m_root->remove_at(position, item_ptr);
-		drop_root();
+			return false;
+		bool removed=m_root->remove_at(position, item_ptr);
+		if(removed)
+			drop_root();
+		return removed;
 		}
 
 protected:
