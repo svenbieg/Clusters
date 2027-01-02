@@ -5,7 +5,7 @@
 // Implementation of an ordered list.
 // Items can be inserted and removed in constant low time.
 
-// Copyright 2026, Sven Bieg (svenbieg@outlook.de)
+// Copyright 2027, Sven Bieg (svenbieg@outlook.de)
 // https://github.com/svenbieg/Clusters/wiki/List
 
 #pragma once

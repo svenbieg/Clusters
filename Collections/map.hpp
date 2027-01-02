@@ -5,7 +5,7 @@
 // Implementation of a sorted map.
 // Items can be inserted, removed and looked-up in constant low time.
 
-// Copyright 2026, Sven Bieg (svenbieg@outlook.de)
+// Copyright 2027, Sven Bieg (svenbieg@outlook.de)
 // https://github.com/svenbieg/Clusters/wiki/Map
 
 #pragma once
@@ -84,6 +84,7 @@ public:
 	inline bool operator<=(map_item const& item)const noexcept { return m_key<=item.m_key; }
 
 	// Access
+	inline operator _value_t()const { return m_value; }
 	inline auto operator->()const { return m_value.operator->(); }
 	inline _key_t const& get_key()const noexcept { return m_key; }
 	inline _value_t& get_value()noexcept { return m_value; }
